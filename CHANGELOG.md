@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha.8
+
+### Patch Changes
+
+- 3b72d97: Improve component interactions and update vulnerable dependencies
+
 ## 0.2.0-alpha.7
 
 ### Minor Changes
