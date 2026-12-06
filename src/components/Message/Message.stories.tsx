@@ -1,11 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import {
-  Message,
-  MessageBubble,
-  MessageList,
-  MessageMeta,
-  TypingIndicator,
-} from './Message'
+import { Message, MessageBubble, MessageList, MessageMeta, TypingIndicator } from './Message'
 import { Avatar } from '../Avatar'
 
 const meta: Meta<typeof Message> = {
@@ -24,16 +18,16 @@ type Story = StoryObj<typeof Message>
 export const Conversation: Story = {
   render: () => (
     <MessageList label="Example conversation" style={{ maxWidth: 520 }}>
-      <Message
-        align="start"
-        time="15:52"
-        avatar={<Avatar name="Skye" tone="lavender" size="sm" />}
-      >
+      <Message align="start" time="15:52" avatar={<Avatar name="Skye" tone="lavender" size="sm" />}>
         <MessageBubble variant="soft" tone="lavender" tail="start">
           Welcome back. Ask me anything.
         </MessageBubble>
       </Message>
-      <Message align="end" time="15:52" avatar={<Avatar name="Evelyn Raine" tone="lilac" size="sm" />}>
+      <Message
+        align="end"
+        time="15:52"
+        avatar={<Avatar name="Evelyn Raine" tone="lilac" size="sm" />}
+      >
         <MessageBubble variant="solid" tone="lilac" tail="end">
           Keep my messages on the right.
         </MessageBubble>

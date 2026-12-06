@@ -1,9 +1,4 @@
-import {
-  useSyncExternalStore,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from 'react'
+import { useSyncExternalStore, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { cn } from '../../lib/utils'
 import { playCue } from '../../sound'
@@ -26,13 +21,15 @@ export interface ToastItem extends ToastOptions {
   leaving?: boolean
 }
 
-const TONE: Record<ToastTone, { fill: string; border: string; cue: 'ready' | 'success' | 'error' }> =
-  {
-    info: { fill: '#B8DFFE', border: '#2a68a0', cue: 'ready' },
-    success: { fill: '#B8F0D8', border: '#2a7a58', cue: 'success' },
-    warning: { fill: '#FFF1A8', border: '#8a7820', cue: 'ready' },
-    error: { fill: '#F9C5D1', border: '#c2607a', cue: 'error' },
-  }
+const TONE: Record<
+  ToastTone,
+  { fill: string; border: string; cue: 'ready' | 'success' | 'error' }
+> = {
+  info: { fill: '#B8DFFE', border: '#2a68a0', cue: 'ready' },
+  success: { fill: '#B8F0D8', border: '#2a7a58', cue: 'success' },
+  warning: { fill: '#FFF1A8', border: '#8a7820', cue: 'ready' },
+  error: { fill: '#F9C5D1', border: '#c2607a', cue: 'error' },
+}
 
 const DEFAULT_DURATION = 4500
 
@@ -140,26 +137,62 @@ export interface ToastProviderProps {
 
 const ICONS: Record<ToastTone, ReactNode> = {
   info: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <circle cx="12" cy="12" r="9" />
       <line x1="12" y1="11" x2="12" y2="16" />
       <line x1="12" y1="8" x2="12.01" y2="8" />
     </svg>
   ),
   success: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <polyline points="20 6 9 17 4 12" />
     </svg>
   ),
   warning: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M10.3 3.3 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0Z" />
       <line x1="12" y1="9" x2="12" y2="13" />
       <line x1="12" y1="17" x2="12.01" y2="17" />
     </svg>
   ),
   error: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <circle cx="12" cy="12" r="9" />
       <line x1="15" y1="9" x2="9" y2="15" />
       <line x1="9" y1="9" x2="15" y2="15" />
@@ -230,7 +263,15 @@ function ToastCard({ item }: { item: ToastItem }) {
         onClick={() => dismissToast(item.id)}
         className="absolute top-2 right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[var(--sk-text-muted)] outline-none transition-colors hover:bg-[var(--sk-surface-filled)] hover:text-[var(--sk-text)] focus-visible:ring-2 focus-visible:ring-[var(--sk-border-strong)]"
       >
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+        <svg
+          viewBox="0 0 24 24"
+          width="13"
+          height="13"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        >
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>

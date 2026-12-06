@@ -633,12 +633,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
     'text-[13px] font-semibold text-[var(--sk-text-label)] select-none hover:text-[var(--sk-text)] cursor-pointer transition-colors duration-100 outline-none rounded-[6px] px-[6px] py-[2px] hover:bg-[var(--sk-surface-filled)]'
 
   return (
-    <div
-      className={cn(
-        'w-full font-sans dp-root',
-        containerClassName,
-      )}
-    >
+    <div className={cn('w-full font-sans dp-root', containerClassName)}>
       {label != null && (
         <label
           htmlFor={inputId}

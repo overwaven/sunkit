@@ -71,12 +71,7 @@ export function EmptyState({
         </span>
       </Shape>
       {title != null && (
-        <div
-          className={cn(
-            'font-semibold text-balance text-[var(--sk-text)]',
-            TITLE_CLASS[size],
-          )}
-        >
+        <div className={cn('font-semibold text-balance text-[var(--sk-text)]', TITLE_CLASS[size])}>
           {title}
         </div>
       )}

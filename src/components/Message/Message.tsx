@@ -1,9 +1,4 @@
-import {
-  useContext,
-  type CSSProperties,
-  type HTMLAttributes,
-  type ReactNode,
-} from 'react'
+import { useContext, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 import { hexToAccentPair, isColorLight, resolveAccent } from '../../lib/accent'
 import { TONE_BORDER, TONE_FILL } from '../../tokens/tones'
@@ -76,7 +71,11 @@ export function Message({
 }: MessageProps) {
   return (
     <div
-      className={cn('flex w-full min-w-0 gap-2.5', align === 'end' && 'flex-row-reverse', className)}
+      className={cn(
+        'flex w-full min-w-0 gap-2.5',
+        align === 'end' && 'flex-row-reverse',
+        className,
+      )}
       {...rest}
     >
       {avatar != null && <div className="shrink-0 pt-0.5">{avatar}</div>}
@@ -175,10 +174,7 @@ export function MessageBubble({
 
 export function MessageMeta({ className, children, ...rest }: MessageMetaProps) {
   return (
-    <div
-      className={cn('px-1 text-[11px] text-[var(--sk-text-desc)]', className)}
-      {...rest}
-    >
+    <div className={cn('px-1 text-[11px] text-[var(--sk-text-desc)]', className)} {...rest}>
       {children}
     </div>
   )
@@ -192,12 +188,7 @@ export function TypingIndicator({
   ...rest
 }: TypingIndicatorProps) {
   const { accentColor: ctxAccent, dark } = useContext(ThemeContext)
-  const { fill, border } = resolveAccent(
-    tone,
-    TONE_FILL,
-    TONE_BORDER,
-    accentColorProp ?? ctxAccent,
-  )
+  const { fill, border } = resolveAccent(tone, TONE_FILL, TONE_BORDER, accentColorProp ?? ctxAccent)
 
   return (
     <div

@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from 'react'
 import { cn } from '../../lib/utils'
+import { useExitTransition } from '../../lib/useExitTransition'
 import { resolveAccent } from '../../lib/accent'
 import { TONE_BORDER, TONE_FILL } from '../../tokens/tones'
 import type { Tone } from '../../tokens/tones'
@@ -58,6 +59,7 @@ export function Tooltip({
   const { border } = resolveAccent(tone, TONE_FILL, TONE_BORDER, accentColorProp ?? ctxAccent)
 
   const [visible, setVisible] = useState(false)
+  const contentRef = useRef<HTMLDivElement>(null)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const clearTimer = useCallback(() => {
@@ -91,8 +93,8 @@ export function Tooltip({
 
   // Hide a disabled tooltip if it happens to be open.
   useEffect(() => {
-    if (disabled) setVisible(false)
-  }, [disabled])
+    if (disabled) hide()
+  }, [disabled, hide])
 
   // Escape dismisses the tooltip while it is visible.
   useEffect(() => {
@@ -105,6 +107,7 @@ export function Tooltip({
   }, [visible, hide])
 
   const isShown = visible && !disabled
+  const present = useExitTransition(isShown, contentRef)
   const describedBy =
     [children.props['aria-describedby'], isShown ? tooltipId : undefined]
       .filter(Boolean)
@@ -121,18 +124,22 @@ export function Tooltip({
       onBlur={hide}
     >
       {trigger}
-      {isShown && (
+      {present && (
         <div
+          ref={contentRef}
           role="tooltip"
           id={tooltipId}
+          aria-hidden={!isShown || undefined}
+          inert={!isShown}
           data-side={side}
+          data-open={isShown}
           style={{
             ...SIDE_STYLE[side],
             borderColor: `${border}44`,
             backgroundColor: 'var(--sk-bg)',
           }}
           className={cn(
-            'absolute z-50 pointer-events-none',
+            'sk-floating-surface pointer-events-none absolute z-50',
             'w-max max-w-[280px] rounded-[8px] border px-[9px] py-[6px]',
             'font-sans text-[12px] leading-snug',
             'text-[var(--sk-text)] select-none',

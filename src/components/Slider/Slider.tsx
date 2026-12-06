@@ -145,7 +145,6 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
     borderRadius: 999,
     background: fillColor,
     boxShadow: `0 0 0 1px ${borderColor}33`,
-    transition: 'width 60ms ease-out',
   }
 
   const thumbStyle: CSSProperties = {

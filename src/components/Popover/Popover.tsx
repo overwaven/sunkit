@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react'
 import { cn } from '../../lib/utils'
+import { useExitTransition } from '../../lib/useExitTransition'
 import { resolveAccent } from '../../lib/accent'
 import { TONE_BORDER, TONE_FILL } from '../../tokens/tones'
 import type { Tone } from '../../tokens/tones'
@@ -114,6 +115,7 @@ export function Popover({
 
   const rootRef = useRef<HTMLSpanElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const present = useExitTransition(isOpen, contentRef)
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const shouldRestoreRef = useRef(true)
   const prevOpenRef = useRef(isOpen)
@@ -186,7 +188,6 @@ export function Popover({
     WebkitBackdropFilter: 'blur(14px)',
     boxShadow:
       '0 12px 32px -8px var(--sk-shadow-b), 0 2px 6px var(--sk-shadow-c), inset 0 0 0 1px var(--sk-border)',
-    animation: 'dialog-overlay-in 140ms ease both',
   }
 
   return (
@@ -198,16 +199,20 @@ export function Popover({
         {triggerEl}
       </span>
 
-      {isOpen && (
+      {present && (
         <div
           ref={contentRef}
           id={contentId}
           role="dialog"
           aria-modal="false"
+          aria-hidden={!isOpen || undefined}
+          inert={!isOpen}
+          data-side={side}
+          data-open={isOpen}
           tabIndex={-1}
           style={panelStyle}
           className={cn(
-            'absolute z-50 outline-none',
+            'sk-floating-surface absolute z-50 outline-none',
             'min-w-[200px] max-w-[340px] rounded-[14px] border p-[14px]',
             'font-sans text-[13px] leading-relaxed',
             'text-[var(--sk-text)]',

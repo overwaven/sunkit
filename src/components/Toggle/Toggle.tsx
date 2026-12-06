@@ -23,19 +23,16 @@ const TRACK_SIZES = {
   sm: { w: 38, h: 22, knob: 17, left: 3, travel: 15 },
 } as const
 
-const toggleVariants = cva(
-  'inline-flex items-center gap-3 font-sans select-none',
-  {
-    variants: {
-      size: { default: '', sm: '' },
-      disabled: {
-        true: 'opacity-60 cursor-not-allowed',
-        false: 'cursor-pointer',
-      },
+const toggleVariants = cva('inline-flex items-center gap-3 font-sans select-none', {
+  variants: {
+    size: { default: '', sm: '' },
+    disabled: {
+      true: 'opacity-60 cursor-not-allowed',
+      false: 'cursor-pointer',
     },
-    defaultVariants: { size: 'default', disabled: false },
   },
-)
+  defaultVariants: { size: 'default', disabled: false },
+})
 
 const trackTones: Record<string, { off: string; on: string }> = {
   rose: {

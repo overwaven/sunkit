@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -104,11 +105,7 @@ export function Tabs({
 
   return (
     <TabsContext.Provider value={ctx}>
-      <div
-        ref={rootRef}
-        className={cn('font-sans', className)}
-        {...rest}
-      >
+      <div ref={rootRef} className={cn('font-sans', className)} {...rest}>
         {children}
       </div>
     </TabsContext.Provider>
@@ -120,7 +117,51 @@ export interface TabsListProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 function TabsList({ className, children, onKeyDown, ...rest }: TabsListProps) {
-  const { orientation } = useTabsContext('Tabs.List')
+  const { orientation, value, baseId, fill } = useTabsContext('Tabs.List')
+  const listRef = useRef<HTMLDivElement>(null)
+  const indicatorRef = useRef<HTMLSpanElement>(null)
+
+  useLayoutEffect(() => {
+    const list = listRef.current
+    const indicator = indicatorRef.current
+    if (!list || !indicator) return
+
+    const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'))
+    const selected =
+      value === undefined ? undefined : tabs.find((tab) => tab.id === `${baseId}-tab-${value}`)
+
+    const measure = () => {
+      if (!selected || !selected.offsetWidth || !selected.offsetHeight) {
+        list.removeAttribute('data-indicator')
+        return
+      }
+
+      // Use layout offsets so the trigger's press transform can't move the indicator.
+      let left = 0
+      let top = 0
+      let element: HTMLElement | null = selected
+      while (element && element !== list) {
+        left += element.offsetLeft
+        top += element.offsetTop
+        element = element.offsetParent as HTMLElement | null
+      }
+      if (element !== list) {
+        list.removeAttribute('data-indicator')
+        return
+      }
+      indicator.style.translate = `${left}px ${top}px`
+      indicator.style.width = `${selected.offsetWidth}px`
+      indicator.style.height = `${selected.offsetHeight}px`
+      list.setAttribute('data-indicator', '')
+    }
+
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(measure)
+    observer.observe(list)
+    tabs.forEach((tab) => observer.observe(tab))
+    return () => observer.disconnect()
+  }, [baseId, children, orientation, value])
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e)
@@ -153,11 +194,12 @@ function TabsList({ className, children, onKeyDown, ...rest }: TabsListProps) {
 
   return (
     <div
+      ref={listRef}
       role="tablist"
       aria-orientation={orientation}
       onKeyDown={handleKeyDown}
       className={cn(
-        'inline-flex gap-[4px] p-[4px]',
+        'sk-tabs-list relative isolate inline-flex gap-[4px] p-[4px]',
         'rounded-[14px] border border-[var(--sk-border)]',
         'bg-[var(--sk-surface-filled)]',
         'shadow-[inset_0_1px_3px_var(--sk-shadow-b),inset_0_-1px_0_var(--sk-inset-light)]',
@@ -166,6 +208,12 @@ function TabsList({ className, children, onKeyDown, ...rest }: TabsListProps) {
       )}
       {...rest}
     >
+      <span
+        ref={indicatorRef}
+        aria-hidden="true"
+        className="sk-tabs-indicator btn-shadow pointer-events-none absolute top-0 left-0 rounded-[11px]"
+        style={{ backgroundColor: fill }}
+      />
       {children}
     </div>
   )
@@ -192,7 +240,7 @@ function TabsTrigger({
   const selectedText = isColorLight(fill) ? border : 'rgba(255, 255, 255, 0.95)'
 
   const activeStyle: CSSProperties | undefined = selected
-    ? { backgroundColor: fill, color: selectedText }
+    ? { backgroundColor: `var(--sk-tab-background, ${fill})`, color: selectedText }
     : undefined
 
   return (
@@ -212,14 +260,13 @@ function TabsTrigger({
         if (!disabled) select(value)
       }}
       className={cn(
-        'inline-flex items-center justify-center gap-[6px] whitespace-nowrap',
+        'relative inline-flex items-center justify-center gap-[6px] whitespace-nowrap',
         'rounded-[11px] px-[14px] py-[7px] text-[13px] font-medium leading-none select-none',
         'outline-none cursor-pointer',
-        'transition-[transform,box-shadow,background-color,color] duration-200 ease-out',
+        'transition-[transform,box-shadow,background-color,color] duration-100 ease-out',
         'active:scale-[0.97]',
         'focus-visible:ring-2 focus-visible:ring-[var(--sk-border-strong)]',
         'disabled:opacity-45 disabled:cursor-not-allowed disabled:active:scale-100',
-        selected && 'btn-shadow',
         !selected &&
           'text-[var(--sk-text-muted)] hover:text-[var(--sk-text)] hover:bg-[var(--sk-surface-hover)]',
         className,

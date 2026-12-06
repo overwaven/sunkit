@@ -7,7 +7,9 @@ const meta: Meta<typeof ScrollArea> = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <div style={{ height: 180, width: 320, border: '1px solid var(--sk-border)', borderRadius: 16 }}>
+      <div
+        style={{ height: 180, width: 320, border: '1px solid var(--sk-border)', borderRadius: 16 }}
+      >
         <Story />
       </div>
     ),

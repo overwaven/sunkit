@@ -68,12 +68,7 @@ export function ColorPicker({
   }
 
   return (
-    <div
-      className={cn(
-        'inline-flex flex-col gap-[8px] font-sans',
-        className,
-      )}
-    >
+    <div className={cn('inline-flex flex-col gap-[8px] font-sans', className)}>
       {label != null && (
         <div
           className={cn(

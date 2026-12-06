@@ -4,15 +4,15 @@ A pastel React component library with soft shadows, spring animations, and Web A
 
 Built with **React 19**, **Tailwind CSS v4**, and **class-variance-authority**. Ships bundled — no runtime dependencies beyond React.
 
-[![CI](https://github.com/evvyraine/sunkit/actions/workflows/ci.yml/badge.svg)](https://github.com/evvyraine/sunkit/actions/workflows/ci.yml)
-[![Storybook](https://img.shields.io/badge/Storybook-live-ff4785?logo=storybook&logoColor=white)](https://evvyraine.github.io/sunkit/)
+[![CI](https://github.com/overwaven/sunkit/actions/workflows/ci.yml/badge.svg)](https://github.com/overwaven/sunkit/actions/workflows/ci.yml)
+[![Storybook](https://img.shields.io/badge/Storybook-live-ff4785?logo=storybook&logoColor=white)](https://overwaven.github.io/sunkit/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 ## Live preview
 
 Play with every component in the hosted Storybook:
 
-**https://evvyraine.github.io/sunkit/**
+**https://overwaven.github.io/sunkit/**
 
 ## Preview
 

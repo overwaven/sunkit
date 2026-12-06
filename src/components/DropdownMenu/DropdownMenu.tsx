@@ -15,6 +15,7 @@ import {
   type ReactNode,
 } from 'react'
 import { cn } from '../../lib/utils'
+import { useExitTransition } from '../../lib/useExitTransition'
 import { resolveAccent } from '../../lib/accent'
 import { TONE_BORDER, TONE_FILL } from '../../tokens/tones'
 import type { Tone } from '../../tokens/tones'
@@ -200,6 +201,7 @@ function DropdownMenuRoot({
 
   const rootRef = useRef<HTMLSpanElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const present = useExitTransition(isOpen, contentRef)
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const shouldRestoreRef = useRef(true)
   const prevOpenRef = useRef(isOpen)
@@ -350,7 +352,6 @@ function DropdownMenuRoot({
     WebkitBackdropFilter: 'blur(14px)',
     boxShadow:
       '0 12px 32px -8px var(--sk-shadow-b), 0 2px 6px var(--sk-shadow-c), inset 0 0 0 1px var(--sk-border)',
-    animation: 'dialog-overlay-in 120ms ease both',
   }
 
   return (
@@ -359,17 +360,21 @@ function DropdownMenuRoot({
         {triggerEl}
       </span>
 
-      {isOpen && (
+      {present && (
         <div
           ref={contentRef}
           id={menuId}
           role="menu"
           aria-orientation="vertical"
+          aria-hidden={!isOpen || undefined}
+          inert={!isOpen}
+          data-side={side}
+          data-open={isOpen}
           tabIndex={-1}
           onKeyDown={onMenuKeyDown}
           style={panelStyle}
           className={cn(
-            'absolute z-50 outline-none p-[4px]',
+            'sk-floating-surface sk-dropdown-menu absolute z-50 outline-none p-[4px]',
             'min-w-[180px] max-w-[320px] rounded-[12px] border',
             'font-sans',
             contentClassName,

@@ -240,16 +240,15 @@ export function Dialog({
       role="presentation"
       style={overlayStyle}
       className="fixed inset-0 z-50 flex items-center justify-center p-6"
-      onMouseDown={(e) => {
-        if (closeOnOverlay && e.target === e.currentTarget) close()
-      }}
-      onAnimationEnd={() => {
-        if (animState === 'closing') setAnimState('closed')
+      onAnimationEnd={(e) => {
+        if (e.target === e.currentTarget && animState === 'closing') setAnimState('closed')
       }}
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 -z-10"
+        aria-hidden="true"
+        className="absolute inset-0"
+        onClick={closeOnOverlay && animState === 'open' ? close : undefined}
         style={{
           background: 'rgba(0,0,0,0.38)',
           backdropFilter: 'blur(4px)',
@@ -266,11 +265,7 @@ export function Dialog({
         tabIndex={-1}
         style={panelStyle}
         onKeyDown={handleKeyDown}
-        className={cn(
-          'relative outline-none font-sans',
-          'flex flex-col',
-          className,
-        )}
+        className={cn('relative outline-none font-sans', 'flex flex-col', className)}
       >
         {/* Header */}
         {(title != null || closable) && (
